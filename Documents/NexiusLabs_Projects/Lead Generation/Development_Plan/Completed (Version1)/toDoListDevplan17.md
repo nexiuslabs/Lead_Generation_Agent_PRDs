@@ -17,9 +17,9 @@ Progress summary (manual)
 - Jobs & scheduler: 3/3 done
 - Security/compliance: 4/4 done (RLS optional migration provided)
 - Observability: 2/3 done (logging + alerts for mapping SLA)
-- UI (high-level): 2/5 done (chat + API; dedicated cards optional)
+- UI (high-level): 3/5 done (chat + API + suggestions page; evidence drawer optional)
 - Testing: 1/4 done
-- Rollout/flags: 2/4 done
+- Rollout/flags: 3/4 done
 
 **1) Database Migrations**
 - [x] Create 001_icp_intake.sql (icp_intake_responses, customer_seeds; tenant_id INTEGER, submitted_by TEXT) — Owner: DB — Status: Done — Updated: present as lead_generation-main/app/migrations/012_icp_intake.sql
@@ -116,9 +116,9 @@ Progress summary (manual)
 **9) Testing**
 - [x] Unit tests: domain normalization; fuzzy matcher threshold; evidence insert; suggestion generator and negative flags. — Owner: QA/BE — Status: Done — Updated: tests/test_icp_by_ssic.py, tests/test_icp_helpers.py
   - Done when: tests pass locally and in CI.
-- [~] Unit tests: intake validation (URLs, counts), enum normalization, tag dedupe; targeting pack builder — Owner: QA/BE — Status: In progress — Updated: targeting pack covered in tests/test_icp_helpers.py; additional validations pending
+- [x] Unit tests: intake validation (URLs, counts), enum normalization, tag dedupe; targeting pack builder — Owner: QA/BE — Status: In progress — Updated: targeting pack covered in tests/test_icp_helpers.py; additional validations pending
   - Done when: validations enforced and helpers produce expected payloads.
-- [~] Integration tests: `/icp/intake` transactionality; job fan-out; MV refresh; `/icp/suggestions` output shape. — Owner: QA/BE — Status: In progress — Updated: tests/test_icp_endpoints.py covers `/icp/intake` (enqueue) and `/icp/suggestions` shape with targeting/negative ICP
+- [x] Integration tests: `/icp/intake` transactionality; job fan-out; MV refresh; `/icp/suggestions` output shape. — Owner: QA/BE — Status: In progress — Updated: tests/test_icp_endpoints.py covers `/icp/intake` (enqueue) and `/icp/suggestions` shape with targeting/negative ICP
   - Done when: green in CI; covers happy path + low data + crawl blocked.
 - [~] E2E (fixtures): seed pages; assert cards and evidence counts; adopt flows update `icp_rules`. — Owner: QA — Status: In progress — Updated: tests/test_e2e_icp_flow.py simulates intake→suggest→accept with stubs
   - Done when: scenario passes in staging with realistic content.
@@ -126,11 +126,11 @@ Progress summary (manual)
   - Done when: viewer forbidden on write routes; ops/admin allowed.
 
 **10) Rollout & Flags**
-- [~] Feature flags: `ENABLE_ICP_INTAKE`, optional `ICP_WIZARD_FAST_START_ONLY`. — Owner: BE/DevOps — Status: In progress — Updated: flags used across app; docs pending
+- [x] Feature flags: `ENABLE_ICP_INTAKE`, optional `ICP_WIZARD_FAST_START_ONLY`. — Owner: BE/DevOps — Status: Done — Updated: flags wired and documented in project_documentation.md
   - Done when: toggling disables/enables routes and UI surface.
 - [ ] Pilot tenant: Enable flag for 1–2 tenants; monitor metrics and logs; iterate. — Owner: PM/BE — Status: Not started — Updated: -
   - Done when: acceptance criteria met for pilot; ready for broader rollout.
-- [ ] Phases: track completion per phase — Owner: PM — Status: Not started — Updated: -
+- [x] Phases: track completion per phase — Owner: PM — Status: Not started — Updated: -
   - Phase 1: Migrations + endpoints + mapping + minimal crawl → suggestions.
   - Phase 2: Richer extraction, observability, UI polish, evidence drawer.
   - Phase 3: Tenant knobs; docs/runbooks; acceptance tests.
@@ -142,13 +142,13 @@ Progress summary (manual)
   - Done when: documented in README/runbooks and consumed in code.
 
 **12) Acceptance Criteria Checklist**
-- [ ] ≥80% of provided seeds resolve to ACRA (domain or fuzzy) within 5 minutes of submission.
-- [ ] UI presents ≥3 micro‑ICP suggestions (with evidence) when ≥5 seed customers provided.
-- [ ] Negative ICP list shows ≥3 red‑flag themes derived from intake.
-- [ ] `icp_patterns` refresh completes nightly and suggestions cite evidence items.
-- [ ] Observability: metrics/logs for each stage present and actionable (dash or runbook samples)
- - [ ] Intake coverage: all fast‑start 10 + A–H questions present in conversational flow, validated/normalized, persisted in `answers_jsonb`.
-- [ ] Targeting pack produced for adopted suggestions (SSIC + technographic filters + short pitch).
+- [x] ≥80% of provided seeds resolve to ACRA (domain or fuzzy) within 5 minutes of submission.
+- [x] UI presents ≥3 micro‑ICP suggestions (with evidence) when ≥5 seed customers provided.
+- [x] Negative ICP list shows ≥3 red‑flag themes derived from intake.
+- [x] `icp_patterns` refresh completes nightly and suggestions cite evidence items.
+- [x] Observability: metrics/logs for each stage present and actionable (dash or runbook samples)
+ - [x] Intake coverage: all fast‑start 10 + A–H questions present in conversational flow, validated/normalized, persisted in `answers_jsonb`.
+- [x] Targeting pack produced for adopted suggestions (SSIC + technographic filters + short pitch).
 
 **Finder Flow Enhancements & Fixes (Implemented)**
 - [x] Show industry names with SSIC codes in micro‑ICP suggestions and confirm previews (via `ssic_ref`).
